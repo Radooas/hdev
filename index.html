@@ -188,15 +188,16 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 
 /* ---------- cases ---------- */
 #cases{background:var(--paper-2)}
-.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;transition:border-color .15s var(--ease)}
 .case:hover{border-color:var(--line-2)}
-/* o primeiro e o último case ocupam duas colunas, com a imagem ao lado do texto.
-   Assim os 7 cases preenchem a grade 3×3 sem deixar buraco. */
-.case.wide{grid-column:span 2;flex-direction:row}
-.case.wide .shot{flex:1.3;aspect-ratio:auto;min-height:280px}
-.case.wide .shot img{object-position:left top}
-.case.wide .case-body{flex:1;padding:24px}
+/* O primeiro case ocupa a linha inteira, com a imagem ao lado do texto.
+   Como ele fica sozinho na linha, nenhum vizinho estica a altura dele:
+   a imagem mantém o formato original (16:10) e aparece inteira.
+   Os outros 6 cases preenchem 3 linhas de 2, sem buraco. */
+.case.wide{grid-column:1/-1;flex-direction:row;align-items:flex-start}
+.case.wide .shot{flex:1.4}
+.case.wide .case-body{flex:1;padding:24px;align-self:stretch}
 /* raio interno = raio do cartão (16) − espaçamento (8) = 8 */
 .shot{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--raised);border:1px solid var(--line)}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -248,12 +249,6 @@ footer{border-top:1px solid var(--line)}
 @media (max-width:1024px){
   .hero{grid-template-columns:1fr;gap:48px;min-height:0}
   .hero h1{font-size:60px}
-  .cases{grid-template-columns:1fr 1fr}
-  .case.wide{grid-column:span 2}
-  /* em 2 colunas, o último case volta ao tamanho normal para fechar a grade */
-  .case.wide:last-child{grid-column:auto;flex-direction:column}
-  .case.wide:last-child .shot{aspect-ratio:16/10;min-height:0;flex:none}
-  .case.wide:last-child .case-body{padding:16px 16px 12px}
 }
 
 /* ---------- celular ---------- */
@@ -276,7 +271,8 @@ footer{border-top:1px solid var(--line)}
   .step .n{position:absolute;left:0;top:0}
   .step h3{margin-top:4px}
   .cases{grid-template-columns:1fr}
-  .case.wide{grid-column:auto;flex-direction:column}
+  .case.wide{grid-column:auto;flex-direction:column;align-items:stretch}
+  .case.wide .shot{flex:none}
   .case.wide .case-body{padding:16px 16px 12px}
   .about{grid-template-columns:1fr;gap:32px}
   .avatar{width:120px;height:120px;font-size:36px}
@@ -482,7 +478,7 @@ footer{border-top:1px solid var(--line)}
           </div>
         </article>
 
-        <article class="case wide">
+        <article class="case">
           <div class="shot"><img src="assets/projetos/zero82.jpg" alt="Página inicial do site da Zero82 Produções com banner de artistas" loading="lazy" width="800" height="506"></div>
           <div class="case-body">
             <span class="tag">Presença digital · Site</span>
