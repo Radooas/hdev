@@ -155,8 +155,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 
 /* ---------- sinais: checklist que a pessoa pode marcar ---------- */
 .checklist{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;border-top:1px solid var(--line)}
-.check{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.5;cursor:pointer}
-.check input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:2px 0 0;border:1.5px solid var(--muted);border-radius:4px;background:var(--card);cursor:pointer;display:grid;place-content:center;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+/* O texto do item precisa continuar "inline" (como uma palavra numa frase).
+   Se o label fosse flex, o <span> virava um bloco retangular e o marca-texto
+   pintava a largura toda, só embaixo da última linha. Por isso a caixinha
+   fica posicionada à esquerda e o texto corre normalmente. */
+.check{position:relative;display:block;padding:16px 0 16px 32px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.5;cursor:pointer}
+.check input{position:absolute;left:0;top:18px;appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--muted);border-radius:4px;background:var(--card);cursor:pointer;display:grid;place-content:center;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
 .check input::after{content:"";width:10px;height:6px;border-left:2px solid var(--paper);border-bottom:2px solid var(--paper);transform:translateY(-1px) rotate(-45deg);opacity:0}
 .check input:checked{background:var(--ink);border-color:var(--ink)}
 .check input:checked::after{opacity:1}
