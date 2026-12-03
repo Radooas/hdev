@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>h.dev — Consultoria em processos e tecnologia | Maceió/AL</title>
 <meta name="description" content="A h.dev organiza sua empresa: mapeamento e melhoria de processos, automação e sistemas, indicadores de gestão e segurança/LGPD. Consultoria em Maceió/AL.">
-<meta name="theme-color" content="#0B0D10">
+<meta name="theme-color" content="#F7F4EE">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="h.dev — Sua empresa organizada">
@@ -17,163 +17,272 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- Instrument Sans para o texto e Instrument Serif só para os títulos grandes -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
+/* =========================================================
+   TOKENS — todas as cores, fontes e tempos ficam aqui.
+   Mundo: a mesa de quem desenha processos. Papel claro e quente,
+   tinta escura e um marca-texto verde-limão (a cor da marca).
+   ========================================================= */
 :root{
-  --bg:#0B0D10; --bg-2:#0E1114; --card:#12161B; --card-2:#181D23;
-  --line:#1F242B; --line-2:#2C333C;
-  --text:#E8EAED; --muted:#A9B0BA; --dim:#8A929C;
-  --accent:#C8F169; --accent-hover:#E2FBA8;
-  --display:'Space Grotesk',system-ui,sans-serif;
-  --body:'Inter',system-ui,sans-serif;
+  /* papel (fundos) */
+  --paper:#F7F4EE;        /* fundo da página */
+  --paper-2:#F1ECE4;      /* faixa um pouco mais escura (seção de cases) */
+  --card:#FDFBF7;         /* cartões */
+  --raised:#EFE9DF;       /* hover e áreas de imagem */
+
+  /* tinta (textos) — só três papéis */
+  --ink:#1F1B16;          /* texto principal */
+  --ink-2:#5E554A;        /* texto secundário */
+  --muted:#7B7266;        /* legendas e detalhes */
+
+  /* linhas finas: a própria tinta com pouca opacidade */
+  --line:rgba(31,27,22,.08);
+  --line-2:rgba(31,27,22,.14);
+
+  /* marca-texto: a cor da marca, usada só como destaque atrás do texto */
+  --mark:#C8F169;
+  /* versão escura do verde, para links e textos (contraste 5.9:1 no papel) */
+  --accent-ink:#4A6614;
+  /* "caneta vermelha" de quem revisa o processo: só para apontar problemas */
+  --pen:#C2410C;
+
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  /* uma única curva de animação para a página inteira */
+  --ease:cubic-bezier(.22,1,.36,1);
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-a{color:var(--accent);text-decoration:none}
-a:hover{color:var(--accent-hover)}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-h1,h2,h3{font-family:var(--display);margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+a{color:var(--accent-ink);text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible+span{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+h1,h2,h3{margin:0;font-weight:400}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* ---------- assinatura: o traço de marca-texto ----------
+   Uma faixa de cor sólida atrás da metade de baixo das letras,
+   como um marca-texto de verdade. Aparece só em poucas palavras. */
+mark,.marked{
+  background:linear-gradient(transparent 56%,var(--mark) 56%,var(--mark) 92%,transparent 92%);
+  color:inherit;padding:0 .06em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+
+/* ---------- títulos de seção ---------- */
 section{border-top:1px solid var(--line)}
-.alt{background:var(--bg-2)}
 .pad{padding-top:96px;padding-bottom:96px}
-.title{font-size:clamp(30px,4vw,40px);font-weight:700}
-.lead{margin:14px 0 48px;font-size:18px;color:var(--muted);max-width:640px}
-.accent{color:var(--accent)}
+.title{font-family:var(--serif);font-size:44px;line-height:1.1;letter-spacing:-.01em}
+.lead{margin-top:16px;font-size:18px;line-height:1.6;color:var(--ink-2);max-width:36rem}
+.head{margin-bottom:48px}
 
-/* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 24px;border-radius:12px;font-weight:600;font-size:16px;transition:transform .15s,background .15s,border-color .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--accent);color:var(--bg)}
-.btn-primary:hover{background:var(--accent-hover);color:var(--bg)}
-.btn-ghost{border:1px solid var(--line-2);color:var(--text);font-weight:500}
-.btn-ghost:hover{border-color:var(--accent);color:var(--text)}
-.btn svg{width:20px;height:20px;flex:none}
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:10px;font:500 16px/1 var(--sans);border:1px solid transparent;cursor:pointer;
+  transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .12s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:#38322B}
+.btn-ghost{background:var(--card);border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{background:var(--raised)}
+.btn-sm{min-height:36px;padding:8px 16px;font-size:15px;border-radius:8px}
 
-/* topo */
-header{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
-.brand{display:inline-flex;align-items:center;gap:12px;color:var(--text);min-height:44px}
-.brand:hover{color:var(--text)}
-.brand-mark{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-1px}
-.brand-name{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.5px}
+/* ---------- topo ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink);min-height:44px}
+.brand-mark{font-weight:600;font-size:20px;letter-spacing:-.02em}
+.brand-mark span{color:var(--accent-ink)}
+.brand-name{font-weight:500;font-size:17px}
+.nav-right{display:flex;align-items:center;gap:32px}
 .nav-links{display:flex;gap:28px;font-size:15px}
-.nav-links a{color:var(--muted)}
-.nav-links a:hover{color:var(--text)}
-.nav .btn{min-height:44px;padding:10px 18px;font-size:15px}
+.nav-links a{color:var(--ink-2);transition:color .15s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
 
-/* hero */
-.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:110px;padding-bottom:100px}
-.hero-text{flex:999 1 560px;min-width:0}
-.eyebrow{margin:0 0 20px;font-family:var(--display);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
-.hero-sub{margin:28px 0 0;font-size:19px;line-height:1.6;color:var(--muted);max-width:620px}
-.hero-ctas{margin-top:40px;display:flex;flex-wrap:wrap;gap:14px}
-.code{flex:1 1 320px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.9;color:var(--muted)}
-.dots{display:flex;gap:8px;margin-bottom:18px}
-.dots span{width:12px;height:12px;border-radius:50%;background:var(--line-2)}
-.code .k{color:var(--accent)} .code .s{color:var(--text)} .code .i{padding-left:20px}
+/* menu de celular feito com <details>: abre e fecha sem JavaScript */
+.menu{display:none;position:relative}
+.menu summary{list-style:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;border:1px solid var(--line-2);cursor:pointer;color:var(--ink)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:18px;height:18px}
+.menu nav{position:absolute;right:0;top:48px;min-width:200px;background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(31,27,22,.08);display:flex;flex-direction:column}
+.menu nav a{color:var(--ink);padding:8px 12px;border-radius:6px;font-size:15px}
+.menu nav a:hover{background:var(--raised)}
 
-/* serviços */
-.grid-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.service{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
-.num{width:44px;height:44px;border-radius:12px;background:rgba(200,241,105,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700}
-.service h3{margin:20px 0 10px;font-size:20px;font-weight:600}
-.service p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;
+  /* ocupa a primeira tela inteira, mas nunca passa de 880px em monitores muito altos */
+  min-height:min(calc(100svh - 64px),880px);padding-top:80px;padding-bottom:80px}
+.eyebrow{font-size:15px;color:var(--muted);margin-bottom:24px}
+.hero h1{font-family:var(--serif);font-size:72px;line-height:1.02;letter-spacing:-.02em}
+.hero-sub{margin-top:24px;font-size:19px;line-height:1.6;color:var(--ink-2);max-width:34rem}
+.hero-ctas{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px}
 
-/* projetos */
-.grid-projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
-.project{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.project:hover{border-color:var(--line-2);transform:translateY(-3px)}
-.bar{background:var(--card-2);padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
-.bar i{width:10px;height:10px;border-radius:50%;background:var(--line-2);flex:none}
-.bar span{flex:1;min-width:0;background:var(--bg);border-radius:8px;padding:5px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shot{aspect-ratio:16/10;overflow:hidden;background:var(--bg)}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
-.project:hover .shot img{transform:scale(1.03)}
-.shot.phone{display:flex;justify-content:center;align-items:flex-start;padding-top:20px;background:linear-gradient(180deg,#14181d,#0B0D10)}
-.shot.phone img{width:auto;height:118%;object-fit:contain;border-radius:22px;border:6px solid #23292f;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-.project:hover .shot.phone img{transform:translateY(-4px)}
-.project-body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
-.tag{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.project h3{font-size:22px;font-weight:600}
-.project p{margin:0;font-size:15px;line-height:1.6;color:var(--muted);flex:1}
-.project-link{font-weight:600;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
+/* entrada única ao carregar: só o topo sobe um pouco e aparece */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero-text{animation:rise .45s var(--ease) both}
+.map{animation:rise .45s var(--ease) .06s both}
 
-/* processo */
-.grid-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
-.step{border-top:2px solid var(--accent);padding-top:22px}
-.step .n{font-family:var(--display);font-size:15px;color:var(--accent)}
-.step h3{margin:8px 0 10px;font-size:21px;font-weight:600}
-.step p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+/* ---------- o momento: o mapa do processo ----------
+   Uma folha quadriculada com o processo "hoje" marcado em vermelho
+   e o processo "com a h.dev" destacado com marca-texto. */
+.map{background-color:var(--card);
+  /* papel quadriculado: duas grades de linhas bem fracas */
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:24px 24px;background-position:-1px -1px;
+  border:1px solid var(--line-2);border-radius:16px;padding:32px;box-shadow:0 8px 24px rgba(31,27,22,.06)}
+.map-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:24px}
+.map-head strong{font-weight:500;font-size:16px}
+.map-head small{font-size:13px;color:var(--muted)}
+.lane{font-size:13px;color:var(--muted);margin-bottom:12px}
+.lane.after{margin-top:24px;color:var(--ink);font-weight:500}
 
-/* sobre */
-.about{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
-.avatar{flex:0 0 220px;height:220px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:72px;letter-spacing:-3px}
-.about-text{flex:999 1 480px;min-width:0}
-.about-text p{margin:0 0 16px;font-size:18px;line-height:1.7;color:var(--muted)}
-.about-text p:last-child{margin:0}
+/* a "trilha": cada etapa tem uma bolinha, e uma linha liga as bolinhas */
+.flow{list-style:none;margin:0;padding:0}
+.flow li{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0 8px 28px;font-size:15px;color:var(--ink-2)}
+.flow li::before{content:"";position:absolute;left:0;top:14px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--muted);background:var(--card)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:5px;top:26px;bottom:-12px;width:1px;background:var(--line-2)}
+/* sublinhado ondulado em vermelho: o ponto do problema */
+.flag{text-decoration:underline wavy var(--pen);text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.note{flex:none;font-size:13px;color:var(--pen)}
+.flow.after li{color:var(--ink)}
+.flow.after li::before{background:var(--ink);border-color:var(--ink)}
+.flow.after .note{color:var(--accent-ink);font-weight:500}
 
-/* contato */
-.contact{text-align:center;padding-top:110px;padding-bottom:110px}
-.contact h2{font-size:clamp(32px,5vw,54px);line-height:1.1}
-.contact .lead{margin:20px auto 44px;max-width:560px}
-.contact-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.contact-info{margin-top:28px;font-size:15px;color:var(--dim)}
-.contact-info a{color:var(--muted)}
+/* ---------- sinais: checklist que a pessoa pode marcar ---------- */
+.checklist{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;border-top:1px solid var(--line)}
+/* O texto do item precisa continuar "inline" (como uma palavra numa frase).
+   Se o label fosse flex, o <span> virava um bloco retangular e o marca-texto
+   pintava a largura toda, só embaixo da última linha. Por isso a caixinha
+   fica posicionada à esquerda e o texto corre normalmente. */
+.check{position:relative;display:block;padding:16px 0 16px 32px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.5;cursor:pointer}
+.check input{position:absolute;left:0;top:18px;appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--muted);border-radius:4px;background:var(--card);cursor:pointer;display:grid;place-content:center;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.check input::after{content:"";width:10px;height:6px;border-left:2px solid var(--paper);border-bottom:2px solid var(--paper);transform:translateY(-1px) rotate(-45deg);opacity:0}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{opacity:1}
+/* quando a pessoa marca um item, ele ganha o marca-texto */
+.check input:checked+span{background:linear-gradient(transparent 56%,var(--mark) 56%,var(--mark) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pains-note{margin-top:32px;font-size:18px;color:var(--ink-2);max-width:40rem}
+.pains-note strong{color:var(--ink);font-weight:500}
+
+/* ---------- soluções: quatro blocos como uma página de relatório ---------- */
+.solutions{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-top:1px solid var(--line)}
+.solution{padding:32px 0;border-bottom:1px solid var(--line)}
+.solution h3{font-size:22px;font-weight:500;line-height:1.3}
+.solution p{margin-top:12px;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.solution ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.solution li{position:relative;padding-left:20px;font-size:15px}
+.solution li::before{content:"";position:absolute;left:2px;top:10px;width:8px;height:1.5px;background:var(--muted)}
+
+/* ---------- como funciona: a mesma trilha do mapa, na horizontal ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.step{position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;top:16px;left:48px;right:-16px;height:1px;background:var(--line-2)}
+.step .n{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-content:center;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;background:var(--paper)}
+.step h3{margin-top:20px;font-size:20px;font-weight:500}
+.step p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+
+/* ---------- cases ---------- */
+#cases{background:var(--paper-2)}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;transition:border-color .15s var(--ease)}
+.case:hover{border-color:var(--line-2)}
+/* o primeiro e o último case ocupam duas colunas, com a imagem ao lado do texto.
+   Assim os 7 cases preenchem a grade 3×3 sem deixar buraco. */
+.case.wide{grid-column:span 2;flex-direction:row}
+.case.wide .shot{flex:1.3;aspect-ratio:auto;min-height:280px}
+.case.wide .shot img{object-position:left top}
+.case.wide .case-body{flex:1;padding:24px}
+/* raio interno = raio do cartão (16) − espaçamento (8) = 8 */
+.shot{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--raised);border:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot.phone{display:flex;justify-content:center;align-items:flex-start;padding-top:20px}
+.shot.phone img{width:auto;height:118%;object-fit:contain;border-radius:20px;border:6px solid var(--ink)}
+.case-body{padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:13px;color:var(--muted)}
+.case h3{font-size:20px;font-weight:500;line-height:1.3}
+.case p{font-size:15px;line-height:1.6;color:var(--ink-2);flex:1}
+.case-link{display:inline-flex;align-items:center;gap:4px;min-height:40px;font-size:14px;font-weight:500}
+.case-link svg{width:16px;height:16px}
+.case-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- sobre ---------- */
+.about{display:grid;grid-template-columns:200px 1fr;gap:64px;align-items:center}
+.avatar{width:200px;height:200px;border-radius:16px;background:var(--card);border:1px solid var(--line-2);display:grid;place-content:center;font-weight:600;font-size:56px;letter-spacing:-.03em}
+.avatar span{color:var(--accent-ink)}
+.about-text{max-width:44rem}
+.about-text p{margin-top:16px;font-size:18px;line-height:1.7;color:var(--ink-2)}
+.about-text .link{display:inline-flex;align-items:center;gap:4px;margin-top:24px;font-weight:500}
+
+/* ---------- contato ---------- */
+.contact{text-align:center;padding-top:128px;padding-bottom:128px}
+.contact h2{font-family:var(--serif);font-size:56px;line-height:1.08;letter-spacing:-.02em}
+.contact .lead{margin:20px auto 0}
+.contact-ctas{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.contact-info{margin-top:32px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center}
+.contact-info a{color:var(--ink-2)}
+.contact-info a:hover{color:var(--ink)}
 
 footer{border-top:1px solid var(--line)}
-.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:28px;font-size:14px;color:var(--dim)}
-.foot .brand-mark{font-size:18px;color:var(--text);margin-right:12px}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding-top:32px;padding-bottom:32px;font-size:14px;color:var(--muted)}
+.foot .brand-mark{font-size:16px;color:var(--ink);margin-right:12px}
 
-/* whatsapp flutuante */
-.wa-float{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .15s}
-.wa-float:hover{transform:scale(1.06)}
-.wa-float svg{width:30px;height:30px}
+/* botão flutuante do WhatsApp: na cor da tinta, sem brilho */
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:30;width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-content:center;box-shadow:0 4px 16px rgba(31,27,22,.18);transition:background-color .15s var(--ease),transform .12s var(--ease)}
+.wa-float:hover{background:#38322B}
+.wa-float:active{transform:scale(.96)}
+.wa-float svg{width:24px;height:24px}
 
-/* animação de entrada */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{transition:none!important}}
+/* quem pede menos movimento no sistema não vê animação nenhuma */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-text,.map{animation:none}
+  *{transition:none!important}
+}
 
-/* sinais */
-.grid-pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.pain{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-size:16px;line-height:1.55;color:var(--text)}
-.pain svg{width:22px;height:22px;flex:none;margin-top:2px;color:var(--accent)}
-.pains-note{margin:32px 0 0;font-size:18px;color:var(--muted)}
-.pains-note strong{color:var(--text);font-weight:600}
+/* ---------- telas médias ---------- */
+@media (max-width:1024px){
+  .hero{grid-template-columns:1fr;gap:48px;min-height:0}
+  .hero h1{font-size:60px}
+  .cases{grid-template-columns:1fr 1fr}
+  .case.wide{grid-column:span 2}
+  /* em 2 colunas, o último case volta ao tamanho normal para fechar a grade */
+  .case.wide:last-child{grid-column:auto;flex-direction:column}
+  .case.wide:last-child .shot{aspect-ratio:16/10;min-height:0;flex:none}
+  .case.wide:last-child .case-body{padding:16px 16px 12px}
+}
 
-/* soluções */
-.grid-solutions{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.service ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.service li{position:relative;padding-left:20px;font-size:14.5px;color:var(--text)}
-.service li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
-
-/* cartão de diagnóstico do topo */
-.diag{flex:1 1 340px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
-.diag-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.diag-head strong{font-family:var(--display);font-size:18px}
-.diag-head small{font-size:12.5px;color:var(--dim);white-space:nowrap}
-.flow{display:flex;flex-direction:column;gap:10px}
-.flow-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
-.chip{flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(251,146,60,.14);color:#FDBA74}
-.chip.ok{background:rgba(200,241,105,.14);color:var(--accent)}
-.flow-arrow{text-align:center;color:var(--dim);font-size:13px;padding:4px 0}
-.flow-row.after{border-color:rgba(200,241,105,.45)}
-
-@media (max-width:860px){
-  .nav-links{display:none}
-  .brand-name{display:none}
-  .pad{padding-top:72px;padding-bottom:72px}
-  .hero{padding-top:72px;padding-bottom:64px;gap:40px}
-  .code{font-size:12.5px;padding:22px;overflow-wrap:anywhere}
-  .code .i{padding-left:14px}
-  .avatar{flex-basis:160px;height:160px;font-size:52px}
-  .grid-projects{grid-template-columns:1fr}
-  .grid-pains{grid-template-columns:1fr}
-  .flow-row{font-size:14px}
+/* ---------- celular ---------- */
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .nav-links,.nav-right>.btn{display:none}
+  .menu{display:block}
+  .pad{padding-top:64px;padding-bottom:64px}
+  .hero{padding-top:48px;padding-bottom:64px}
+  .hero h1{font-size:42px;line-height:1.06}
+  .hero-sub{font-size:17px}
+  .map{padding:20px}
+  .flow li{flex-direction:column;gap:2px}
+  .title{font-size:34px}
+  .head{margin-bottom:32px}
+  .checklist,.solutions{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .step:not(:last-child)::after{top:40px;bottom:-24px;left:16px;right:auto;width:1px;height:auto}
+  .step{padding-left:48px}
+  .step .n{position:absolute;left:0;top:0}
+  .step h3{margin-top:4px}
+  .cases{grid-template-columns:1fr}
+  .case.wide{grid-column:auto;flex-direction:column}
+  .case.wide .case-body{padding:16px 16px 12px}
+  .about{grid-template-columns:1fr;gap:32px}
+  .avatar{width:120px;height:120px;font-size:36px}
+  .contact{padding-top:80px;padding-bottom:80px}
+  .contact h2{font-size:38px}
+  .wa-float{right:16px;bottom:16px}
 }
 </style>
 </head>
@@ -182,16 +291,29 @@ footer{border-top:1px solid var(--line)}
 <header>
   <div class="wrap nav">
     <a class="brand" href="#inicio" aria-label="h.dev, voltar ao início">
-      <span class="brand-mark"><span class="accent">&lt;</span>h<span class="accent">/&gt;</span></span>
-      <span class="brand-name">h<span class="accent">.dev</span></span>
+      <span class="brand-mark"><span>&lt;</span>h<span>/&gt;</span></span>
+      <span class="brand-name">h.dev</span>
     </a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="#solucoes">Soluções</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#cases">Cases</a>
-      <a href="#sobre">Sobre</a>
-    </nav>
-    <a class="btn btn-primary" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20h.dev%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener">Agendar diagnóstico</a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#solucoes">Soluções</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#cases">Cases</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20h.dev%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener">Agendar diagnóstico</a>
+      <!-- menu do celular -->
+      <details class="menu">
+        <summary aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+        <nav aria-label="Menu">
+          <a href="#solucoes">Soluções</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#cases">Cases</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Agendar diagnóstico</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
@@ -199,9 +321,9 @@ footer{border-top:1px solid var(--line)}
 
   <div class="wrap hero">
     <div class="hero-text">
-      <p class="eyebrow">Consultoria em processos · Maceió/AL</p>
-      <h1>Sua empresa organizada, sem depender de improviso.</h1>
-      <p class="hero-sub">A h.dev mapeia como sua empresa funciona hoje, elimina retrabalho e implanta as ferramentas certas — de planilhas e automações a sistemas sob medida — para você ter controle da operação e crescer com segurança.</p>
+      <p class="eyebrow">Consultoria em processos e tecnologia · Maceió/AL</p>
+      <h1>Sua empresa <mark>organizada</mark>, sem depender de improviso</h1>
+      <p class="hero-sub">A h.dev mapeia como sua empresa funciona hoje, elimina o retrabalho e implanta a ferramenta certa, da planilha ao sistema sob medida</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20h.dev%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
@@ -210,59 +332,68 @@ footer{border-top:1px solid var(--line)}
         <a class="btn btn-ghost" href="#solucoes">Conhecer soluções</a>
       </div>
     </div>
-    <div class="diag" aria-label="Exemplo de diagnóstico de um processo">
-      <div class="diag-head"><strong>Processo de pedidos</strong><small>Exemplo ilustrativo</small></div>
-      <div class="flow">
-        <div class="flow-row"><span>Pedido chega pelo WhatsApp</span><span class="chip">manual</span></div>
-        <div class="flow-row"><span>Anotado no caderno e na planilha</span><span class="chip">retrabalho</span></div>
-        <div class="flow-row"><span>Financeiro confere no fim do mês</span><span class="chip">atraso</span></div>
-        <div class="flow-arrow">↓ depois da h.dev</div>
-        <div class="flow-row after"><span>Pedido entra no sistema e o financeiro atualiza na hora</span><span class="chip ok">organizado</span></div>
-      </div>
-    </div>
+
+    <!-- O momento da página: o processo antes e depois, desenhado em código -->
+    <figure class="map" aria-label="Exemplo ilustrativo de um processo de pedidos antes e depois da h.dev" style="margin:0">
+      <div class="map-head"><strong>Processo de pedidos</strong><small>Exemplo ilustrativo</small></div>
+
+      <p class="lane">Hoje</p>
+      <ol class="flow">
+        <li><span>Pedido chega pelo WhatsApp</span><span class="note">manual</span></li>
+        <li><span>Anotado no caderno <span class="flag">e de novo na planilha</span></span><span class="note">retrabalho</span></li>
+        <li><span>Financeiro confere <span class="flag">no fim do mês</span></span><span class="note">atraso</span></li>
+      </ol>
+
+      <p class="lane after">Com a h.dev</p>
+      <ol class="flow after">
+        <li><span><mark>Pedido entra direto no sistema</mark></span><span class="note">organizado</span></li>
+        <li><span>Financeiro atualizado na hora</span></li>
+      </ol>
+    </figure>
   </div>
 
   <section id="sinais">
     <div class="wrap pad">
-      <h2 class="title reveal">Sua empresa passa por isso?</h2>
-      <p class="lead reveal">Esses são sinais de que os processos não acompanharam o crescimento do negócio.</p>
-      <div class="grid-pains">
-        <div class="pain reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Informações espalhadas entre WhatsApp, cadernos e planilhas diferentes.</span></div>
-        <div class="pain reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A mesma tarefa é feita duas ou três vezes por pessoas diferentes.</span></div>
-        <div class="pain reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tudo depende de uma pessoa: se ela falta, a operação trava.</span></div>
-        <div class="pain reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Não fica claro quanto entra, quanto sai e onde está o gargalo.</span></div>
-        <div class="pain reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Dados de clientes sem controle de quem acessa o quê.</span></div>
-        <div class="pain reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A empresa cresceu, mas o jeito de trabalhar é o mesmo do começo.</span></div>
+      <div class="head">
+        <h2 class="title">Sua empresa passa por isso?</h2>
+        <p class="lead">Sinais de que os processos não acompanharam o crescimento do negócio. Marque os que você reconhece.</p>
       </div>
-      <p class="pains-note reveal">Se marcou pelo menos um, <strong>dá para organizar</strong> — e geralmente sem precisar de nada caro ou complicado.</p>
+      <!-- cada item é uma caixinha de verdade: ao marcar, o texto ganha o marca-texto -->
+      <div class="checklist">
+        <label class="check"><input type="checkbox"><span>Informações espalhadas entre WhatsApp, cadernos e planilhas diferentes</span></label>
+        <label class="check"><input type="checkbox"><span>A mesma tarefa é feita duas ou três vezes por pessoas diferentes</span></label>
+        <label class="check"><input type="checkbox"><span>Tudo depende de uma pessoa: se ela falta, a operação trava</span></label>
+        <label class="check"><input type="checkbox"><span>Não fica claro quanto entra, quanto sai e onde está o gargalo</span></label>
+        <label class="check"><input type="checkbox"><span>Dados de clientes sem controle de quem acessa o quê</span></label>
+        <label class="check"><input type="checkbox"><span>A empresa cresceu, mas o jeito de trabalhar é o mesmo do começo</span></label>
+      </div>
+      <p class="pains-note">Se marcou pelo menos um, <strong>dá para organizar</strong>, e geralmente sem precisar de nada caro ou complicado.</p>
     </div>
   </section>
 
-  <section id="solucoes" class="alt">
+  <section id="solucoes">
     <div class="wrap pad">
-      <h2 class="title reveal">Soluções</h2>
-      <p class="lead reveal">Começamos pelo processo e usamos tecnologia como meio, não como fim. Cada solução é do tamanho da sua empresa.</p>
-      <div class="grid-solutions">
-        <div class="service reveal">
-          <div class="num">01</div>
+      <div class="head">
+        <h2 class="title">Soluções</h2>
+        <p class="lead">Começamos pelo processo e usamos a tecnologia como meio, não como fim. Cada solução tem o tamanho da sua empresa.</p>
+      </div>
+      <div class="solutions">
+        <div class="solution">
           <h3>Mapeamento e melhoria de processos</h3>
           <p>Entendemos como o trabalho acontece hoje, encontramos gargalos e retrabalho e redesenhamos os fluxos com etapas e responsáveis claros.</p>
           <ul><li>Mapeamento do fluxo atual</li><li>Padronização com procedimentos e checklists</li><li>Definição de papéis e responsáveis</li></ul>
         </div>
-        <div class="service reveal">
-          <div class="num">02</div>
+        <div class="solution">
           <h3>Automação e sistemas</h3>
-          <p>Tiramos o trabalho manual do caminho com a ferramenta certa para cada caso — da planilha bem feita ao sistema sob medida.</p>
+          <p>Tiramos o trabalho manual do caminho com a ferramenta certa para cada caso, da planilha bem feita ao sistema sob medida.</p>
           <ul><li>Automações e integrações</li><li>Sistemas de gestão com acesso por perfil</li><li>Aplicativos e sites quando fizerem sentido</li></ul>
         </div>
-        <div class="service reveal">
-          <div class="num">03</div>
+        <div class="solution">
           <h3>Indicadores e gestão</h3>
           <p>Definimos os números que importam para o seu negócio e montamos painéis para você decidir com dados, não no achismo.</p>
           <ul><li>Escolha de indicadores e metas</li><li>Painéis de acompanhamento</li><li>Rotina de análise de resultados</li></ul>
         </div>
-        <div class="service reveal">
-          <div class="num">04</div>
+        <div class="solution">
           <h3>Segurança e LGPD</h3>
           <p>Organizamos quem acessa o quê, protegemos as informações da empresa e dos clientes e apoiamos a adequação à LGPD.</p>
           <ul><li>Controle de acessos e permissões</li><li>Boas práticas de proteção de dados</li><li>Apoio na adequação à LGPD</li></ul>
@@ -273,96 +404,91 @@ footer{border-top:1px solid var(--line)}
 
   <section id="como-funciona">
     <div class="wrap pad">
-      <h2 class="title reveal" style="margin-bottom:48px">Como funciona</h2>
-      <div class="grid-steps">
-        <div class="step reveal"><div class="n">01</div><h3>Diagnóstico</h3><p>Conversamos com você e com a equipe e mapeamos como o trabalho acontece hoje.</p></div>
-        <div class="step reveal"><div class="n">02</div><h3>Plano de ação</h3><p>Apresentamos o que mudar, em que ordem, com prazos e investimento claros.</p></div>
-        <div class="step reveal"><div class="n">03</div><h3>Implantação</h3><p>Colocamos as mudanças em prática: novos fluxos, ferramentas e treinamento da equipe.</p></div>
-        <div class="step reveal"><div class="n">04</div><h3>Acompanhamento</h3><p>Acompanhamos os resultados e ajustamos o que for preciso para a melhoria continuar.</p></div>
-      </div>
+      <div class="head"><h2 class="title">Como funciona</h2></div>
+      <ol class="steps">
+        <li class="step"><div class="n">1</div><h3>Diagnóstico</h3><p>Conversamos com você e com a equipe e mapeamos como o trabalho acontece hoje.</p></li>
+        <li class="step"><div class="n">2</div><h3>Plano de ação</h3><p>Apresentamos o que mudar, em que ordem, com prazos e investimento claros.</p></li>
+        <li class="step"><div class="n">3</div><h3>Implantação</h3><p>Colocamos as mudanças em prática: novos fluxos, ferramentas e treinamento da equipe.</p></li>
+        <li class="step"><div class="n">4</div><h3>Acompanhamento</h3><p>Acompanhamos os resultados e ajustamos o que for preciso para a melhoria continuar.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section id="cases" class="alt">
+  <section id="cases">
     <div class="wrap pad">
-      <h2 class="title reveal">Cases</h2>
-      <p class="lead reveal">Soluções no ar e em uso por empresas, profissionais e órgãos públicos.</p>
-      <div class="grid-projects">
+      <div class="head">
+        <h2 class="title">Cases</h2>
+        <p class="lead">Soluções no ar e em uso por empresas, profissionais e órgãos públicos</p>
+      </div>
+      <div class="cases">
 
-        <article class="project reveal">
-          <div class="bar"><i></i><i></i><span>financeiro.zero82.com.br</span></div>
+        <article class="case wide">
           <div class="shot"><img src="assets/projetos/zero82-financeiro.jpg" alt="Tela de login do sistema financeiro da Zero82" loading="lazy" width="800" height="500"></div>
-          <div class="project-body">
+          <div class="case-body">
             <span class="tag">Gestão financeira · Sistema</span>
             <h3>Zero82 Financeiro</h3>
             <p>Sistema que centraliza o financeiro da produtora por evento e show: contas a pagar e a receber num só lugar, com acesso por usuário. Mantido com acompanhamento mensal.</p>
-            <a class="project-link" href="https://financeiro.zero82.com.br/" target="_blank" rel="noopener">Ver projeto →</a>
+            <a class="case-link" href="https://financeiro.zero82.com.br/" target="_blank" rel="noopener">financeiro.zero82.com.br<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
         </article>
 
-        <article class="project reveal">
-          <div class="bar"><i></i><i></i><span>ceam.semu.al.gov.br</span></div>
+        <article class="case">
           <div class="shot"><img src="assets/projetos/rede-amparo.jpg" alt="Tela de acesso do sistema Rede Amparo" loading="lazy" width="800" height="500"></div>
-          <div class="project-body">
+          <div class="case-body">
             <span class="tag">Setor público · Atendimento</span>
             <h3>Rede Amparo — CEAM</h3>
-            <p>Sistema de prontuário que organiza o atendimento do Centro Especializado de Atendimento à Mulher, da Secretaria da Mulher de Alagoas, com acesso por perfil e cuidado com dados sensíveis.</p>
-            <a class="project-link" href="https://ceam.semu.al.gov.br/" target="_blank" rel="noopener">Ver projeto →</a>
+            <p>Sistema de prontuário do Centro Especializado de Atendimento à Mulher, da Secretaria da Mulher de Alagoas, com acesso por perfil e cuidado com dados sensíveis.</p>
+            <a class="case-link" href="https://ceam.semu.al.gov.br/" target="_blank" rel="noopener">ceam.semu.al.gov.br<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
         </article>
 
-        <article class="project reveal">
-          <div class="bar"><i></i><i></i><span>gestao.semu.al.gov.br</span></div>
+        <article class="case">
           <div class="shot"><img src="assets/projetos/gestao-semu.jpg" alt="Tela de login da Plataforma de Gestão e Monitoramento da SEMU" loading="lazy" width="800" height="500"></div>
-          <div class="project-body">
+          <div class="case-body">
             <span class="tag">Setor público · Indicadores</span>
             <h3>SEMU — Gestão e Monitoramento</h3>
             <p>Plataforma para acompanhar indicadores, governança e monitoramento estratégico da Secretaria de Estado da Mulher de Alagoas.</p>
-            <a class="project-link" href="https://gestao.semu.al.gov.br/login" target="_blank" rel="noopener">Ver projeto →</a>
+            <a class="case-link" href="https://gestao.semu.al.gov.br/login" target="_blank" rel="noopener">gestao.semu.al.gov.br<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
         </article>
 
-        <article class="project reveal">
-          <div class="bar"><i></i><i></i><span>nutripro.bio/app</span></div>
+        <article class="case">
           <div class="shot phone"><img src="assets/projetos/nutripro-app.jpg" alt="Tela inicial do app NutriPRO mostrando o progresso do dia e a próxima refeição" loading="lazy" width="750" height="992"></div>
-          <div class="project-body">
+          <div class="case-body">
             <span class="tag">Acompanhamento · Aplicativo</span>
             <h3>App NutriPRO</h3>
             <p>App que organiza o acompanhamento dos pacientes num só lugar: dieta, treino, lembretes, evolução e chat com nutricionista e personal.</p>
-            <a class="project-link" href="https://nutripro.bio/app/" target="_blank" rel="noopener">Ver protótipo →</a>
+            <a class="case-link" href="https://nutripro.bio/app/" target="_blank" rel="noopener">nutripro.bio/app · protótipo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
         </article>
 
-        <article class="project reveal">
-          <div class="bar"><i></i><i></i><span>nutripro.bio</span></div>
+        <article class="case">
           <div class="shot"><img src="assets/projetos/nutripro-site.jpg" alt="Página de vendas do NutriPRO com o nutricionista Lucas Ferreira" loading="lazy" width="800" height="506"></div>
-          <div class="project-body">
+          <div class="case-body">
             <span class="tag">Vendas online · Landing page</span>
             <h3>NutriPRO — Lucas Ferreira</h3>
             <p>Página de vendas que apresenta o serviço do nutricionista esportivo Lucas Ferreira, os planos e o app, levando o visitante até a contratação.</p>
-            <a class="project-link" href="https://nutripro.bio/?v=2" target="_blank" rel="noopener">Ver projeto →</a>
+            <a class="case-link" href="https://nutripro.bio/?v=2" target="_blank" rel="noopener">nutripro.bio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
         </article>
 
-        <article class="project reveal">
-          <div class="bar"><i></i><i></i><span>apelcont.com.br</span></div>
+        <article class="case">
           <div class="shot"><img src="assets/projetos/apelcont.jpg" alt="Página inicial do site da APELCONT com agenda tributária interativa" loading="lazy" width="800" height="506"></div>
-          <div class="project-body">
+          <div class="case-body">
             <span class="tag">Presença digital · Site</span>
             <h3>APELCONT Contabilidade</h3>
             <p>Site do escritório contábil com agenda tributária interativa, notícias e contato direto pelo WhatsApp, ajudando os clientes a acompanhar os prazos.</p>
-            <a class="project-link" href="https://www.apelcont.com.br/" target="_blank" rel="noopener">Ver projeto →</a>
+            <a class="case-link" href="https://www.apelcont.com.br/" target="_blank" rel="noopener">apelcont.com.br<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
         </article>
 
-        <article class="project reveal">
-          <div class="bar"><i></i><i></i><span>zero82.com.br</span></div>
+        <article class="case wide">
           <div class="shot"><img src="assets/projetos/zero82.jpg" alt="Página inicial do site da Zero82 Produções com banner de artistas" loading="lazy" width="800" height="506"></div>
-          <div class="project-body">
+          <div class="case-body">
             <span class="tag">Presença digital · Site</span>
             <h3>Zero82 Produções</h3>
             <p>Site da produtora de música ao vivo para apresentar bandas e serviços e receber pedidos de contratação direto pelo WhatsApp.</p>
-            <a class="project-link" href="https://zero82.com.br/" target="_blank" rel="noopener">Ver projeto →</a>
+            <a class="case-link" href="https://zero82.com.br/" target="_blank" rel="noopener">zero82.com.br<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
         </article>
 
@@ -372,26 +498,31 @@ footer{border-top:1px solid var(--line)}
 
   <section id="sobre">
     <div class="wrap pad about">
-      <div class="avatar reveal" aria-hidden="true"><span class="accent">&lt;</span>h<span class="accent">/&gt;</span></div>
-      <div class="about-text reveal">
-        <h2 class="title" style="margin-bottom:20px">Sobre a h.dev</h2>
-        <p>A h.dev é uma consultoria de Maceió/AL que ajuda pequenas e médias empresas, profissionais e órgãos públicos a trabalhar de forma mais organizada — com processos claros, menos retrabalho e informação na mão de quem decide.</p>
+      <!-- Quando tiver uma foto, troque este bloco por:
+           <img src="assets/foto.jpg" alt="Helton Alves" class="avatar" style="object-fit:cover"> -->
+      <div class="avatar" aria-hidden="true"><div><span>&lt;</span>h<span>/&gt;</span></div></div>
+      <div class="about-text">
+        <h2 class="title">Sobre a h.dev</h2>
+        <p>A h.dev é uma consultoria de Maceió/AL que ajuda pequenas e médias empresas, profissionais e órgãos públicos a trabalhar de forma mais organizada, com processos claros, menos retrabalho e informação na mão de quem decide.</p>
         <p>Foi fundada por Helton Alves, engenheiro de software e estudante de Sistemas de Informação, com experiência no desenvolvimento de sistemas e atuação voltada à segurança da informação. Por isso, cada solução nasce simples de usar e com cuidado com os dados da sua empresa e dos seus clientes.</p>
-        <p><a href="https://radooas.github.io/portfolio/" target="_blank" rel="noopener" style="font-weight:600">Conheça o portfólio do fundador →</a></p>
+        <a class="link" href="https://radooas.github.io/portfolio/" target="_blank" rel="noopener">Conheça o portfólio do fundador<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
       </div>
     </div>
   </section>
 
-  <section id="contato" class="alt">
+  <section id="contato">
     <div class="wrap contact">
-      <h2 class="reveal">Vamos organizar sua empresa?</h2>
-      <p class="lead reveal">Conte como sua empresa funciona hoje. Marcamos uma conversa inicial, sem compromisso, para entender onde estão os gargalos.</p>
-      <div class="contact-ctas reveal">
+      <h2>Vamos <mark>organizar</mark> sua empresa?</h2>
+      <p class="lead">Conte como sua empresa funciona hoje. Marcamos uma conversa inicial, sem compromisso, para entender onde estão os gargalos.</p>
+      <div class="contact-ctas">
         <a class="btn btn-primary" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20h.dev%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
-        <a class="btn btn-ghost" href="mailto:heltonjt4@gmail.com?subject=Diagn%C3%B3stico%20da%20minha%20empresa">E-mail</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/helton-alves-rs/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="mailto:heltonjt4@gmail.com?subject=Diagn%C3%B3stico%20da%20minha%20empresa">Enviar e-mail</a>
       </div>
-      <p class="contact-info reveal"><a href="https://wa.me/5582988523159" target="_blank" rel="noopener">(82) 98852-3159</a> · <a href="mailto:heltonjt4@gmail.com">heltonjt4@gmail.com</a></p>
+      <p class="contact-info">
+        <a href="https://wa.me/5582988523159" target="_blank" rel="noopener">(82) 98852-3159</a>
+        <a href="mailto:heltonjt4@gmail.com">heltonjt4@gmail.com</a>
+        <a href="https://www.linkedin.com/in/helton-alves-rs/" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
     </div>
   </section>
 
@@ -399,27 +530,18 @@ footer{border-top:1px solid var(--line)}
 
 <footer>
   <div class="wrap foot">
-    <span><span class="brand-mark"><span class="accent">&lt;</span>h<span class="accent">/&gt;</span></span>© <span id="ano">2026</span> h.dev · Helton Alves Ribeiro da Silva</span>
+    <span><span class="brand-mark"><span style="color:var(--accent-ink)">&lt;</span>h<span style="color:var(--accent-ink)">/&gt;</span></span>© <span id="ano">2026</span> h.dev · Helton Alves Ribeiro da Silva</span>
     <span>Consultoria em processos e tecnologia · Maceió, Alagoas</span>
   </div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20h.dev%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
-  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+  <svg viewBox="0 0 24 24" fill="#F7F4EE" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
 </a>
 
 <script>
+  // Só atualiza o ano do rodapé. O conteúdo da página aparece mesmo sem JavaScript.
   document.getElementById('ano').textContent = new Date().getFullYear();
-  // Revela as seções ao rolar a página
-  const els = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    els.forEach((el) => io.observe(el));
-  } else {
-    els.forEach((el) => el.classList.add('in'));
-  }
 </script>
 </body>
 </html>
