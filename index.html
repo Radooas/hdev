@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>h.dev — Consultoria em processos e tecnologia | Maceió/AL</title>
-<meta name="description" content="A h.dev organiza sua empresa: mapeamento e melhoria de processos, automação e sistemas, indicadores de gestão e segurança/LGPD. Consultoria em Maceió/AL.">
+<title>Radoa — Consultoria em processos e tecnologia | Maceió/AL</title>
+<meta name="description" content="A Radoa organiza sua empresa: mapeamento e melhoria de processos, automação e sistemas, indicadores de gestão e segurança/LGPD. Consultoria em Maceió/AL.">
 <meta name="theme-color" content="#F7F4EE">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="h.dev — Sua empresa organizada">
+<meta property="og:site_name" content="Radoa">
+<meta property="og:title" content="Radoa — Sua empresa organizada">
 <meta property="og:description" content="Consultoria em processos e tecnologia: menos retrabalho, mais controle e informação para decidir.">
-<meta property="og:image" content="https://radooas.github.io/hdev/assets/og-icone.png">
+<meta property="og:image" content="https://radooas.github.io/hdev/assets/og-radoa.jpg">
 <meta property="og:url" content="https://radooas.github.io/hdev/">
 <link rel="canonical" href="https://radooas.github.io/hdev/">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png" type="image/png">
+<!-- ícone da aba e ícone para salvar na tela inicial do celular -->
+<link rel="icon" href="assets/radoa-favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/radoa-icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Instrument Sans para o texto e Instrument Serif só para os títulos grandes -->
@@ -23,7 +25,8 @@
 /* =========================================================
    TOKENS — todas as cores, fontes e tempos ficam aqui.
    Mundo: a mesa de quem desenha processos. Papel claro e quente,
-   tinta escura e um marca-texto verde-limão (a cor da marca).
+   tinta verde-petróleo e um marca-texto verde-sálvia.
+   As duas cores vêm da logo da Radoa: petróleo #0E2B2F e sálvia #B0CCB6.
    ========================================================= */
 :root{
   /* papel (fundos) */
@@ -32,19 +35,20 @@
   --card:#FDFBF7;         /* cartões */
   --raised:#EFE9DF;       /* hover e áreas de imagem */
 
-  /* tinta (textos) — só três papéis */
-  --ink:#1F1B16;          /* texto principal */
-  --ink-2:#5E554A;        /* texto secundário */
-  --muted:#7B7266;        /* legendas e detalhes */
+  /* tinta (textos) — só três papéis, todos puxados para o petróleo da logo */
+  --ink:#0E2B2F;          /* texto principal = petróleo da logo */
+  --ink-2:#45524F;        /* texto secundário (contraste 7.3:1) */
+  --muted:#66726F;        /* legendas e detalhes (contraste 4.5:1) */
+  --ink-hover:#1B4046;    /* petróleo um tom acima, para o hover dos botões */
 
   /* linhas finas: a própria tinta com pouca opacidade */
-  --line:rgba(31,27,22,.08);
-  --line-2:rgba(31,27,22,.14);
+  --line:rgba(14,43,47,.08);
+  --line-2:rgba(14,43,47,.14);
 
-  /* marca-texto: a cor da marca, usada só como destaque atrás do texto */
-  --mark:#C8F169;
-  /* versão escura do verde, para links e textos (contraste 5.9:1 no papel) */
-  --accent-ink:#4A6614;
+  /* marca-texto: o sálvia da logo, usado só como destaque atrás do texto */
+  --mark:#B0CCB6;
+  /* verde escuro para links e textos (contraste 5.7:1 no papel) */
+  --accent-ink:#2E6A5C;
   /* "caneta vermelha" de quem revisa o processo: só para apontar problemas */
   --pen:#C2410C;
 
@@ -56,7 +60,7 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--accent-ink);text-decoration:none}
@@ -87,18 +91,20 @@ section{border-top:1px solid var(--line)}
 .btn:active{transform:scale(.98)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn-primary{background:var(--ink);color:var(--paper)}
-.btn-primary:hover{background:#38322B}
+.btn-primary:hover{background:var(--ink-hover)}
 .btn-ghost{background:var(--card);border-color:var(--line-2);color:var(--ink)}
 .btn-ghost:hover{background:var(--raised)}
 .btn-sm{min-height:36px;padding:8px 16px;font-size:15px;border-radius:8px}
 
 /* ---------- topo ---------- */
 header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
-.brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink);min-height:44px}
-.brand-mark{font-weight:600;font-size:20px;letter-spacing:-.02em}
-.brand-mark span{color:var(--accent-ink)}
-.brand-name{font-weight:500;font-size:17px}
+/* o topo ficou com 72px para caber a logo com o nome embaixo */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+/* logo em cima, nome embaixo: flex em coluna, centralizado */
+.brand{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);min-height:44px}
+/* a logo dos dragões: PNG já na cor petróleo, com fundo transparente */
+.logo{width:41px;height:36px;flex:none}
+.brand-name{font-weight:500;font-size:14px;line-height:16px;letter-spacing:.02em}
 .nav-right{display:flex;align-items:center;gap:32px}
 .nav-links{display:flex;gap:28px;font-size:15px}
 .nav-links a{color:var(--ink-2);transition:color .15s var(--ease)}
@@ -109,14 +115,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 .menu summary{list-style:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;border:1px solid var(--line-2);cursor:pointer;color:var(--ink)}
 .menu summary::-webkit-details-marker{display:none}
 .menu summary svg{width:18px;height:18px}
-.menu nav{position:absolute;right:0;top:48px;min-width:200px;background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(31,27,22,.08);display:flex;flex-direction:column}
+.menu nav{position:absolute;right:0;top:52px;min-width:200px;background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(14,43,47,.08);display:flex;flex-direction:column}
 .menu nav a{color:var(--ink);padding:8px 12px;border-radius:6px;font-size:15px}
 .menu nav a:hover{background:var(--raised)}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;
   /* ocupa a primeira tela inteira, mas nunca passa de 880px em monitores muito altos */
-  min-height:min(calc(100svh - 64px),880px);padding-top:80px;padding-bottom:80px}
+  min-height:min(calc(100svh - 72px),880px);padding-top:80px;padding-bottom:80px}
 .eyebrow{font-size:15px;color:var(--muted);margin-bottom:24px}
 .hero h1{font-family:var(--serif);font-size:72px;line-height:1.02;letter-spacing:-.02em}
 .hero-sub{margin-top:24px;font-size:19px;line-height:1.6;color:var(--ink-2);max-width:34rem}
@@ -129,12 +135,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 
 /* ---------- o momento: o mapa do processo ----------
    Uma folha quadriculada com o processo "hoje" marcado em vermelho
-   e o processo "com a h.dev" destacado com marca-texto. */
+   e o processo "com a Radoa" destacado com marca-texto. */
 .map{background-color:var(--card);
   /* papel quadriculado: duas grades de linhas bem fracas */
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:24px 24px;background-position:-1px -1px;
-  border:1px solid var(--line-2);border-radius:16px;padding:32px;box-shadow:0 8px 24px rgba(31,27,22,.06)}
+  border:1px solid var(--line-2);border-radius:16px;padding:32px;box-shadow:0 8px 24px rgba(14,43,47,.06)}
 .map-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:24px}
 .map-head strong{font-weight:500;font-size:16px}
 .map-head small{font-size:13px;color:var(--muted)}
@@ -213,28 +219,39 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 
 /* ---------- sobre ---------- */
 .about{display:grid;grid-template-columns:200px 1fr;gap:64px;align-items:center}
-.avatar{width:200px;height:200px;border-radius:16px;background:var(--card);border:1px solid var(--line-2);display:grid;place-content:center;font-weight:600;font-size:56px;letter-spacing:-.03em}
-.avatar span{color:var(--accent-ink)}
+/* a logo original (com o fundo petróleo) num quadrado de cantos arredondados */
+.avatar{width:200px;height:200px;border-radius:16px;object-fit:cover}
 .about-text{max-width:44rem}
 .about-text p{margin-top:16px;font-size:18px;line-height:1.7;color:var(--ink-2)}
 .about-text .link{display:inline-flex;align-items:center;gap:4px;margin-top:24px;font-weight:500}
 
 /* ---------- contato ---------- */
-.contact{text-align:center;padding-top:128px;padding-bottom:128px}
+/* O fechamento da página é uma faixa no petróleo da logo, com os dragões em
+   sálvia: o único lugar escuro do site, onde a marca aparece grande. */
+#contato{background:var(--ink);border-top:0}
+.contact{text-align:center;padding-top:112px;padding-bottom:112px;color:var(--paper)}
+.contact-logo{width:128px;height:auto;margin:0 auto 40px}
 .contact h2{font-family:var(--serif);font-size:56px;line-height:1.08;letter-spacing:-.02em}
-.contact .lead{margin:20px auto 0}
+.contact .lead{margin:20px auto 0;color:var(--mark)}
 .contact-ctas{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.contact-info{margin-top:32px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center}
-.contact-info a{color:var(--ink-2)}
-.contact-info a:hover{color:var(--ink)}
+/* no fundo escuro, os botões invertem: papel com texto petróleo e contorno claro */
+.contact .btn-primary{background:var(--paper);color:var(--ink);box-shadow:none}
+.contact .btn-primary:hover{background:#FFFFFF}
+.contact .btn-ghost{background:transparent;border-color:rgba(247,244,238,.24);color:var(--paper)}
+.contact .btn-ghost:hover{background:rgba(247,244,238,.08)}
+.contact a:focus-visible{outline-color:var(--paper)}
+.contact-info{margin-top:32px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center}
+.contact-info a{color:var(--mark)}
+.contact-info a:hover{color:var(--paper)}
 
 footer{border-top:1px solid var(--line)}
 .foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding-top:32px;padding-bottom:32px;font-size:14px;color:var(--muted)}
-.foot .brand-mark{font-size:16px;color:var(--ink);margin-right:12px}
+.foot-brand{display:inline-flex;align-items:center;gap:12px}
+.foot .logo{width:28px;height:24px}
 
 /* botão flutuante do WhatsApp: na cor da tinta, sem brilho */
-.wa-float{position:fixed;right:24px;bottom:24px;z-index:30;width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-content:center;box-shadow:0 4px 16px rgba(31,27,22,.18);transition:background-color .15s var(--ease),transform .12s var(--ease)}
-.wa-float:hover{background:#38322B}
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:30;width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-content:center;box-shadow:0 4px 16px rgba(14,43,47,.18);border:1px solid rgba(247,244,238,.18);transition:background-color .15s var(--ease),transform .12s var(--ease)}
+.wa-float:hover{background:var(--ink-hover)}
 .wa-float:active{transform:scale(.96)}
 .wa-float svg{width:24px;height:24px}
 
@@ -275,8 +292,9 @@ footer{border-top:1px solid var(--line)}
   .case.wide .shot{flex:none}
   .case.wide .case-body{padding:16px 16px 12px}
   .about{grid-template-columns:1fr;gap:32px}
-  .avatar{width:120px;height:120px;font-size:36px}
+  .avatar{width:120px;height:120px}
   .contact{padding-top:80px;padding-bottom:80px}
+  .contact-logo{width:96px;margin-bottom:32px}
   .contact h2{font-size:38px}
   .wa-float{right:16px;bottom:16px}
 }
@@ -286,9 +304,9 @@ footer{border-top:1px solid var(--line)}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#inicio" aria-label="h.dev, voltar ao início">
-      <span class="brand-mark"><span>&lt;</span>h<span>/&gt;</span></span>
-      <span class="brand-name">h.dev</span>
+    <a class="brand" href="#inicio" aria-label="Radoa, voltar ao início">
+      <img class="logo" src="assets/radoa-marca-petroleo.png" alt="" width="41" height="36">
+      <span class="brand-name">Radoa</span>
     </a>
     <div class="nav-right">
       <nav class="nav-links" aria-label="Principal">
@@ -297,7 +315,7 @@ footer{border-top:1px solid var(--line)}
         <a href="#cases">Cases</a>
         <a href="#sobre">Sobre</a>
       </nav>
-      <a class="btn btn-primary btn-sm" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20h.dev%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener">Agendar diagnóstico</a>
+      <a class="btn btn-primary btn-sm" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Radoa%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener">Agendar diagnóstico</a>
       <!-- menu do celular -->
       <details class="menu">
         <summary aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
@@ -319,9 +337,9 @@ footer{border-top:1px solid var(--line)}
     <div class="hero-text">
       <p class="eyebrow">Consultoria em processos e tecnologia · Maceió/AL</p>
       <h1>Sua empresa <mark>organizada</mark>, sem depender de improviso</h1>
-      <p class="hero-sub">A h.dev mapeia como sua empresa funciona hoje, elimina o retrabalho e implanta a ferramenta certa, da planilha ao sistema sob medida</p>
+      <p class="hero-sub">A Radoa mapeia como sua empresa funciona hoje, elimina o retrabalho e implanta a ferramenta certa, da planilha ao sistema sob medida</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20h.dev%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener">
+        <a class="btn btn-primary" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Radoa%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
           Agendar diagnóstico
         </a>
@@ -330,7 +348,7 @@ footer{border-top:1px solid var(--line)}
     </div>
 
     <!-- O momento da página: o processo antes e depois, desenhado em código -->
-    <figure class="map" aria-label="Exemplo ilustrativo de um processo de pedidos antes e depois da h.dev" style="margin:0">
+    <figure class="map" aria-label="Exemplo ilustrativo de um processo de pedidos antes e depois da Radoa" style="margin:0">
       <div class="map-head"><strong>Processo de pedidos</strong><small>Exemplo ilustrativo</small></div>
 
       <p class="lane">Hoje</p>
@@ -340,7 +358,7 @@ footer{border-top:1px solid var(--line)}
         <li><span>Financeiro confere <span class="flag">no fim do mês</span></span><span class="note">atraso</span></li>
       </ol>
 
-      <p class="lane after">Com a h.dev</p>
+      <p class="lane after">Com a Radoa</p>
       <ol class="flow after">
         <li><span><mark>Pedido entra direto no sistema</mark></span><span class="note">organizado</span></li>
         <li><span>Financeiro atualizado na hora</span></li>
@@ -494,12 +512,10 @@ footer{border-top:1px solid var(--line)}
 
   <section id="sobre">
     <div class="wrap pad about">
-      <!-- Quando tiver uma foto, troque este bloco por:
-           <img src="assets/foto.jpg" alt="Helton Alves" class="avatar" style="object-fit:cover"> -->
-      <div class="avatar" aria-hidden="true"><div><span>&lt;</span>h<span>/&gt;</span></div></div>
+      <img class="avatar" src="assets/og-radoa.jpg" alt="Logo da Radoa: dois dragões espelhados que se encontram no centro, sobre linhas de circuito" width="200" height="200" loading="lazy">
       <div class="about-text">
-        <h2 class="title">Sobre a h.dev</h2>
-        <p>A h.dev é uma consultoria de Maceió/AL que ajuda pequenas e médias empresas, profissionais e órgãos públicos a trabalhar de forma mais organizada, com processos claros, menos retrabalho e informação na mão de quem decide.</p>
+        <h2 class="title">Sobre a Radoa</h2>
+        <p>A Radoa é uma consultoria de Maceió/AL que ajuda pequenas e médias empresas, profissionais e órgãos públicos a trabalhar de forma mais organizada, com processos claros, menos retrabalho e informação na mão de quem decide.</p>
         <p>Foi fundada por Helton Alves, engenheiro de software e estudante de Sistemas de Informação, com experiência no desenvolvimento de sistemas e atuação voltada à segurança da informação. Por isso, cada solução nasce simples de usar e com cuidado com os dados da sua empresa e dos seus clientes.</p>
         <a class="link" href="https://radooas.github.io/portfolio/" target="_blank" rel="noopener">Conheça o portfólio do fundador<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
       </div>
@@ -508,10 +524,11 @@ footer{border-top:1px solid var(--line)}
 
   <section id="contato">
     <div class="wrap contact">
-      <h2>Vamos <mark>organizar</mark> sua empresa?</h2>
+      <img class="contact-logo" src="assets/radoa-marca-salvia.png" alt="" width="128" height="112" loading="lazy">
+      <h2>Vamos organizar sua empresa?</h2>
       <p class="lead">Conte como sua empresa funciona hoje. Marcamos uma conversa inicial, sem compromisso, para entender onde estão os gargalos.</p>
       <div class="contact-ctas">
-        <a class="btn btn-primary" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20h.dev%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        <a class="btn btn-primary" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Radoa%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
         <a class="btn btn-ghost" href="mailto:heltonjt4@gmail.com?subject=Diagn%C3%B3stico%20da%20minha%20empresa">Enviar e-mail</a>
       </div>
       <p class="contact-info">
@@ -526,12 +543,12 @@ footer{border-top:1px solid var(--line)}
 
 <footer>
   <div class="wrap foot">
-    <span><span class="brand-mark"><span style="color:var(--accent-ink)">&lt;</span>h<span style="color:var(--accent-ink)">/&gt;</span></span>© <span id="ano">2026</span> h.dev · Helton Alves Ribeiro da Silva</span>
+    <span class="foot-brand"><img class="logo" src="assets/radoa-marca-petroleo.png" alt="" width="28" height="24"><span>© <span id="ano">2026</span> Radoa · Helton Alves Ribeiro da Silva</span></span>
     <span>Consultoria em processos e tecnologia · Maceió, Alagoas</span>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20h.dev%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+<a class="wa-float" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Radoa%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="#F7F4EE" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
 </a>
 
