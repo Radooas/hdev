@@ -209,7 +209,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 .solution li::before{content:"";position:absolute;left:2px;top:10px;width:8px;height:1.5px;background:var(--muted)}
 
 /* ---------- como funciona: a mesma trilha do mapa, na horizontal ---------- */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+/* grid-auto-flow:column: cada etapa nova vira mais uma coluna na mesma linha.
+   Com 5 etapas, a trilha continua uma linha só, sem uma etapa sobrando
+   embaixo e sem a linha da etapa 4 apontando para o nada. */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:32px}
 .step{position:relative}
 .step:not(:last-child)::after{content:"";position:absolute;top:16px;left:48px;right:-16px;height:1px;background:var(--line-2)}
 .step .n{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-content:center;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;background:var(--paper)}
@@ -220,7 +223,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
    O texto do site diz "Projetos". As classes .case/.cases continuam com
    o nome antigo porque são só nomes internos: o visitante não as vê. */
 #projetos{background:var(--paper-2)}
-.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+/* minmax(0,1fr): a coluna nunca fica mais larga que a metade da grade.
+   Com só "1fr", uma palavra que não quebra (um endereço comprido) esticava
+   a coluna e a página inteira passava a rolar para o lado no celular. */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;transition:border-color .15s var(--ease)}
 /* O primeiro case ocupa a linha inteira, com a imagem ao lado do texto.
    Como ele fica sozinho na linha, nenhum vizinho estica a altura dele:
@@ -234,11 +240,17 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .shot.phone{display:flex;justify-content:center;align-items:flex-start;padding-top:20px}
 .shot.phone img{width:auto;height:118%;object-fit:contain;border-radius:20px;border:6px solid var(--ink)}
+/* print que não carregou: no lugar do ícone de imagem quebrada, o quadro
+   mostra a logo da Radoa em sálvia, pequena e centralizada (ver o script) */
+.shot.sem-print{display:grid;place-content:center;padding:0}
+.shot.sem-print img{width:96px;height:auto;object-fit:contain;border:0;border-radius:0}
 .case-body{padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tag{font-size:13px;color:var(--muted)}
 .case h3{font-size:20px;font-weight:500;line-height:1.3}
 .case p{font-size:15px;line-height:1.6;color:var(--ink-2);flex:1}
-.case-link{display:inline-flex;align-items:center;gap:4px;min-height:40px;font-size:14px;font-weight:500}
+/* overflow-wrap:anywhere: um endereço longo pode quebrar onde precisar */
+.case-link{display:inline-flex;align-items:center;gap:4px;min-height:40px;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.case-link svg{flex:none}
 .case-link svg{width:16px;height:16px}
 
 /* ---------- sobre ---------- */
@@ -309,6 +321,18 @@ footer{border-top:1px solid var(--line)}
   *{transition:none!important}
 }
 
+/* ---------- etapas: trilha vertical abaixo de 1120px ----------
+   Na horizontal, cada etapa precisa de uns 180px para o título mais longo
+   ("Acompanhamento") caber. Com 5 etapas isso só acontece a partir de
+   ~1120px; abaixo disso a trilha vira vertical, como no celular. */
+@media (max-width:1120px){
+  .steps{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:28px}
+  .step:not(:last-child)::after{top:40px;bottom:-24px;left:16px;right:auto;width:1px;height:auto}
+  .step{padding-left:48px}
+  .step .n{position:absolute;left:0;top:0}
+  .step h3{margin-top:4px}
+}
+
 /* ---------- telas médias ---------- */
 @media (max-width:1024px){
   .hero{grid-template-columns:1fr;gap:48px;min-height:0}
@@ -329,12 +353,7 @@ footer{border-top:1px solid var(--line)}
   .title{font-size:34px}
   .head{margin-bottom:32px}
   .checklist,.solutions{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr;gap:28px}
-  .step:not(:last-child)::after{top:40px;bottom:-24px;left:16px;right:auto;width:1px;height:auto}
-  .step{padding-left:48px}
-  .step .n{position:absolute;left:0;top:0}
-  .step h3{margin-top:4px}
-  .cases{grid-template-columns:1fr}
+  .cases{grid-template-columns:minmax(0,1fr)}
   .case.wide{grid-column:auto;flex-direction:column;align-items:stretch}
   .case.wide .shot{flex:none}
   .case.wide .case-body{padding:16px 16px 12px}
@@ -609,6 +628,24 @@ footer{border-top:1px solid var(--line)}
   const menu = document.querySelector('.menu');
   menu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => { menu.open = false; });
+  });
+
+  // Se o print de um projeto não carregar (arquivo apagado ou com nome errado),
+  // o quadro mostra a logo da Radoa no lugar do ícone de imagem quebrada.
+  const semPrint = (img) => {
+    img.closest('.shot').classList.add('sem-print');
+    img.alt = ''; // a logo aqui é só enfeite, não descreve o projeto
+    img.src = 'assets/radoa-marca-salvia.png';
+  };
+  // O evento 'error' de imagem não sobe até o document, então ouvimos na
+  // "descida" (o true no fim). Assim vale até para cards criados depois.
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (img.matches && img.matches('.shot img') && !img.closest('.sem-print')) semPrint(img);
+  }, true);
+  // imagens que já falharam antes deste script rodar
+  document.querySelectorAll('.shot img').forEach((img) => {
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) semPrint(img);
   });
 </script>
 </body>
