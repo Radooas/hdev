@@ -37,7 +37,7 @@
 :root{
   /* papel (fundos) */
   --paper:#F7F4EE;        /* fundo da página */
-  --paper-2:#F1ECE4;      /* faixa um pouco mais escura (seção de cases) */
+  --paper-2:#F1ECE4;      /* faixa um pouco mais escura (seção de projetos) */
   --card:#FDFBF7;         /* cartões */
   --raised:#EFE9DF;       /* hover e áreas de imagem */
 
@@ -214,8 +214,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 .step h3{margin-top:20px;font-size:20px;font-weight:500}
 .step p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--ink-2)}
 
-/* ---------- cases ---------- */
-#cases{background:var(--paper-2)}
+/* ---------- projetos ----------
+   O texto do site diz "Projetos". As classes .case/.cases continuam com
+   o nome antigo porque são só nomes internos: o visitante não as vê. */
+#projetos{background:var(--paper-2)}
 .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;transition:border-color .15s var(--ease)}
 /* O primeiro case ocupa a linha inteira, com a imagem ao lado do texto.
@@ -355,7 +357,7 @@ footer{border-top:1px solid var(--line)}
       <nav class="nav-links" aria-label="Principal">
         <a href="#solucoes">Soluções</a>
         <a href="#como-funciona">Como funciona</a>
-        <a href="#cases">Cases</a>
+        <a href="#projetos">Projetos</a>
         <a href="#sobre">Sobre</a>
       </nav>
       <a class="btn btn-primary btn-sm" href="https://wa.me/5582988523159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Radoa%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20da%20minha%20empresa." target="_blank" rel="noopener">Agendar diagnóstico</a>
@@ -365,7 +367,7 @@ footer{border-top:1px solid var(--line)}
         <nav aria-label="Menu">
           <a href="#solucoes">Soluções</a>
           <a href="#como-funciona">Como funciona</a>
-          <a href="#cases">Cases</a>
+          <a href="#projetos">Projetos</a>
           <a href="#sobre">Sobre</a>
           <a href="#contato">Agendar diagnóstico</a>
         </nav>
@@ -471,10 +473,10 @@ footer{border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <section id="cases">
+  <section id="projetos">
     <div class="wrap pad">
       <div class="head">
-        <h2 class="title">Cases</h2>
+        <h2 class="title">Projetos</h2>
         <p class="lead">Soluções no ar e em uso por empresas, profissionais e órgãos públicos</p>
       </div>
       <div class="cases">

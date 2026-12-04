@@ -2,7 +2,7 @@
 
 🔗 **No ar:** https://radooas.github.io/hdev/
 
-Site da **Radoa** (antes h.dev), consultoria de Maceió/AL fundada por Helton Alves. Apresenta as soluções (mapeamento e melhoria de processos, automação e sistemas, indicadores e gestão, segurança e LGPD), o método de trabalho e os cases.
+Site da **Radoa** (antes h.dev), consultoria de Maceió/AL fundada por Helton Alves. Apresenta as soluções (mapeamento e melhoria de processos, automação e sistemas, indicadores e gestão, segurança e LGPD), o método de trabalho e os projetos.
 
 ## Marca
 
@@ -19,7 +19,7 @@ assets/
   radoa-favicon.png         ícone da aba
   radoa-icone-180.png       ícone para salvar na tela inicial do celular
   og-radoa.jpg              logo original, usada no "Sobre" e ao compartilhar o link
-  projetos/                 prints dos cases
+  projetos/                 prints dos projetos
 ```
 
 Sem dependências nem build. Para ver localmente, abra o `index.html` com a pasta `assets` ao lado (ou rode `npx serve .`).
