@@ -138,8 +138,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 .menu summary::-webkit-details-marker{display:none}
 .menu summary svg{width:18px;height:18px}
 .menu nav{position:absolute;right:0;top:52px;min-width:200px;background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(14,43,47,.08);display:flex;flex-direction:column}
-/* 12px em cima e embaixo: cada link fica com uns 46px de altura, bom para o dedo */
-.menu nav a{color:var(--ink);padding:12px;border-radius:6px;font-size:15px}
+/* Altura: 12 + 20 (linha) + 12 = 44px, bom para o dedo e múltiplo de 4.
+   Raio: o do menu (12) menos o espaçamento até o link (8) = 4, para os
+   cantos do link acompanharem os cantos do menu. */
+.menu nav a{color:var(--ink);padding:12px;border-radius:4px;font-size:15px;line-height:20px}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;
