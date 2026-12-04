@@ -2,10 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- viewport-fit=cover: com o celular deitado, o fundo vai de ponta a ponta,
+     inclusive atrás do "notch" do iPhone. O conteúdo é afastado dele no CSS
+     com env(safe-area-inset-*). Nunca usar user-scalable=no: zoom é acessibilidade. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radoa — Consultoria em processos e tecnologia | Maceió/AL</title>
 <meta name="description" content="A Radoa organiza sua empresa: mapeamento e melhoria de processos, automação e sistemas, indicadores de gestão e segurança/LGPD. Consultoria em Maceió/AL.">
+<!-- cor da barra do navegador = cor do topo do site. O site só tem tema claro,
+     então uma cor basta, e color-scheme avisa o navegador para não escurecer nada. -->
 <meta name="theme-color" content="#F7F4EE">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Radoa">
@@ -57,17 +63,36 @@
 
   /* uma única curva de animação para a página inteira */
   --ease:cubic-bezier(.22,1,.36,1);
+
+  /* margem lateral da página (no celular cai para 20px) */
+  --gutter:32px;
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+html{scroll-behavior:smooth;scroll-padding-top:88px;
+  /* tira o "flash" cinza/azul que o celular pinta em tudo que é tocado.
+     Cada botão e link tem o seu próprio :active no lugar dele. */
+  -webkit-tap-highlight-color:transparent;
+  /* impede o iPhone de aumentar a letra sozinho quando o celular deita */
+  -webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--accent-ink);text-decoration:none}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible+span{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
 h1,h2,h3{margin:0;font-weight:400}
 p{margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+/* max() escolhe o maior: a margem normal ou o espaço do notch (celular deitado) */
+.wrap{max-width:1200px;margin:0 auto;
+  padding-left:max(var(--gutter),env(safe-area-inset-left,0px));
+  padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+
+/* ---------- toque no celular ----------
+   manipulation: o navegador não espera 300ms para ver se vem um "toque duplo"
+   (que daria zoom), então o clique responde na hora. */
+a,button,summary,label{touch-action:manipulation}
+/* Segurar o dedo num botão não seleciona o texto dele nem abre o menu de
+   "copiar link". Só em controles: o texto da página continua selecionável. */
+.btn,.brand,.menu summary,.menu nav a,.wa-float,.check,.case-link{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 
 /* ---------- assinatura: o traço de marca-texto ----------
    Uma faixa de cor sólida atrás da metade de baixo das letras,
@@ -91,9 +116,7 @@ section{border-top:1px solid var(--line)}
 .btn:active{transform:scale(.98)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn-primary{background:var(--ink);color:var(--paper)}
-.btn-primary:hover{background:var(--ink-hover)}
 .btn-ghost{background:var(--card);border-color:var(--line-2);color:var(--ink)}
-.btn-ghost:hover{background:var(--raised)}
 .btn-sm{min-height:36px;padding:8px 16px;font-size:15px;border-radius:8px}
 
 /* ---------- topo ---------- */
@@ -108,7 +131,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 .nav-right{display:flex;align-items:center;gap:32px}
 .nav-links{display:flex;gap:28px;font-size:15px}
 .nav-links a{color:var(--ink-2);transition:color .15s var(--ease)}
-.nav-links a:hover{color:var(--ink)}
 
 /* menu de celular feito com <details>: abre e fecha sem JavaScript */
 .menu{display:none;position:relative}
@@ -116,8 +138,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 .menu summary::-webkit-details-marker{display:none}
 .menu summary svg{width:18px;height:18px}
 .menu nav{position:absolute;right:0;top:52px;min-width:200px;background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(14,43,47,.08);display:flex;flex-direction:column}
-.menu nav a{color:var(--ink);padding:8px 12px;border-radius:6px;font-size:15px}
-.menu nav a:hover{background:var(--raised)}
+/* 12px em cima e embaixo: cada link fica com uns 46px de altura, bom para o dedo */
+.menu nav a{color:var(--ink);padding:12px;border-radius:6px;font-size:15px}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;
@@ -196,7 +218,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 #cases{background:var(--paper-2)}
 .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;transition:border-color .15s var(--ease)}
-.case:hover{border-color:var(--line-2)}
 /* O primeiro case ocupa a linha inteira, com a imagem ao lado do texto.
    Como ele fica sozinho na linha, nenhum vizinho estica a altura dele:
    a imagem mantém o formato original (16:10) e aparece inteira.
@@ -215,7 +236,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 .case p{font-size:15px;line-height:1.6;color:var(--ink-2);flex:1}
 .case-link{display:inline-flex;align-items:center;gap:4px;min-height:40px;font-size:14px;font-weight:500}
 .case-link svg{width:16px;height:16px}
-.case-link:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- sobre ---------- */
 .about{display:grid;grid-template-columns:200px 1fr;gap:64px;align-items:center}
@@ -236,24 +256,47 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdro
 .contact-ctas{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 /* no fundo escuro, os botões invertem: papel com texto petróleo e contorno claro */
 .contact .btn-primary{background:var(--paper);color:var(--ink);box-shadow:none}
-.contact .btn-primary:hover{background:#FFFFFF}
 .contact .btn-ghost{background:transparent;border-color:rgba(247,244,238,.24);color:var(--paper)}
-.contact .btn-ghost:hover{background:rgba(247,244,238,.08)}
 .contact a:focus-visible{outline-color:var(--paper)}
 .contact-info{margin-top:32px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center}
 .contact-info a{color:var(--mark)}
-.contact-info a:hover{color:var(--paper)}
 
 footer{border-top:1px solid var(--line)}
-.foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding-top:32px;padding-bottom:32px;font-size:14px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding-top:32px;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted)}
 .foot-brand{display:inline-flex;align-items:center;gap:12px}
 .foot .logo{width:28px;height:24px}
 
 /* botão flutuante do WhatsApp: na cor da tinta, sem brilho */
-.wa-float{position:fixed;right:24px;bottom:24px;z-index:30;width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-content:center;box-shadow:0 4px 16px rgba(14,43,47,.18);border:1px solid rgba(247,244,238,.18);transition:background-color .15s var(--ease),transform .12s var(--ease)}
-.wa-float:hover{background:var(--ink-hover)}
+/* calc(24px + env(...)): fica 24px acima da barrinha de "voltar ao início" do iPhone */
+.wa-float{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-content:center;box-shadow:0 4px 16px rgba(14,43,47,.18);border:1px solid rgba(247,244,238,.18);transition:background-color .15s var(--ease),transform .12s var(--ease)}
 .wa-float:active{transform:scale(.96)}
 .wa-float svg{width:24px;height:24px}
+
+/* ---------- hover só para mouse ----------
+   No celular não existe "passar o mouse". O navegador finge um hover no
+   primeiro toque e o deixa grudado até tocar em outro lugar (o botão fica
+   com a cor de hover). Por isso todo :hover mora aqui dentro: só vale onde
+   existe um ponteiro preciso que paira, ou seja, um mouse ou trackpad. */
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:var(--ink-hover)}
+  .btn-ghost:hover{background:var(--raised)}
+  .nav-links a:hover{color:var(--ink)}
+  .menu nav a:hover{background:var(--raised)}
+  .case:hover{border-color:var(--line-2)}
+  .case-link:hover{text-decoration:underline;text-underline-offset:4px}
+  .contact .btn-primary:hover{background:#FFFFFF}
+  .contact .btn-ghost:hover{background:rgba(247,244,238,.08)}
+  .contact-info a:hover{color:var(--paper)}
+  .wa-float:hover{background:var(--ink-hover)}
+}
+
+/* ---------- resposta ao toque ----------
+   :active vale na hora em que o dedo encosta, em qualquer aparelho.
+   É o retorno visual que substitui o flash do navegador. */
+.menu summary:active,.menu nav a:active{background:var(--raised)}
+.case-link:active{text-decoration:underline;text-underline-offset:4px}
+.contact-info a:active{color:var(--paper)}
+.check:active input{border-color:var(--ink)}
 
 /* quem pede menos movimento no sistema não vê animação nenhuma */
 @media (prefers-reduced-motion:reduce){
@@ -270,7 +313,7 @@ footer{border-top:1px solid var(--line)}
 
 /* ---------- celular ---------- */
 @media (max-width:760px){
-  .wrap{padding:0 20px}
+  :root{--gutter:20px}
   .nav-links,.nav-right>.btn{display:none}
   .menu{display:block}
   .pad{padding-top:64px;padding-bottom:64px}
@@ -296,7 +339,7 @@ footer{border-top:1px solid var(--line)}
   .contact{padding-top:80px;padding-bottom:80px}
   .contact-logo{width:96px;margin-bottom:32px}
   .contact h2{font-size:38px}
-  .wa-float{right:16px;bottom:16px}
+  .wa-float{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
 </style>
 </head>
@@ -553,8 +596,16 @@ footer{border-top:1px solid var(--line)}
 </a>
 
 <script>
-  // Só atualiza o ano do rodapé. O conteúdo da página aparece mesmo sem JavaScript.
+  // Atualiza o ano do rodapé. O conteúdo da página aparece mesmo sem JavaScript.
   document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // O menu do celular é um <details>. Ao tocar num link dele, a página rola
+  // até a seção, mas o menu ficava aberto por cima do conteúdo.
+  // Aqui, qualquer toque num link do menu também fecha o menu.
+  const menu = document.querySelector('.menu');
+  menu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => { menu.open = false; });
+  });
 </script>
 </body>
 </html>
